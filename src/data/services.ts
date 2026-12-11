@@ -1,12 +1,48 @@
 export type Service = {
   title: string; short: string; description: string; bullets: string[];
-  imageLabel: string; imageAlt: string;
+  additionalDescription?: string;
+  cardImage: string;
+  detailImage: string;
+  imageAlt: string;
 };
 export const services: Service[] = [
-  { title:"Fizjoterapia", short:"Ocena funkcjonalna i indywidualnie dobrana praca z ciałem.", description:"Fizjoterapia wspiera komfort ruchu, sprawność i powrót do aktywności. Zakres postępowania dobierany jest do potrzeb zwierzęcia, jego historii oraz zaleceń lekarza weterynarii.", bullets:["ocena funkcjonalna","indywidualny plan pracy","monitorowanie reakcji i postępów"], imageLabel:"MIEJSCE NA ZDJĘCIE — FIZJOTERAPIA", imageAlt:"Zdjęcie przedstawiające fizjoterapię konia" },
-  { title:"Fizykoterapia", short:"Wsparcie terapii z wykorzystaniem odpowiednio dobranych metod fizykalnych.", description:"Fizykoterapia może stanowić element kompleksowego postępowania rehabilitacyjnego. Metoda, parametry i wskazania powinny być dobierane indywidualnie po ocenie zwierzęcia.", bullets:["dobór metody do wskazań","komfort i bezpieczeństwo","uzupełnienie planu rehabilitacji"], imageLabel:"MIEJSCE NA ZDJĘCIE — FIZYKOTERAPIA", imageAlt:"Zdjęcie zabiegu fizykoterapii" },
-  { title:"Kinezyterapia", short:"Ćwiczenia i ruch dobrane do możliwości oraz celu terapii.", description:"Kinezyterapia wykorzystuje ruch jako element pracy nad funkcją, koordynacją i kondycją. Ćwiczenia są stopniowane i dostosowane do aktualnego stanu zwierzęcia.", bullets:["ćwiczenia funkcjonalne","stopniowanie obciążenia","zalecenia do pracy między wizytami"], imageLabel:"MIEJSCE NA ZDJĘCIE — KINEZYTERAPIA", imageAlt:"Zdjęcie ćwiczeń rehabilitacyjnych konia" },
-  { title:"Osteopatia", short:"Holistyczne spojrzenie na napięcia, ruchomość i funkcję.", description:"Praca manualna uwzględniająca wzajemne zależności w ciele zwierzęcia. Zakres technik i ich zastosowanie powinny być poprzedzone oceną oraz uwzględniać przeciwwskazania.", bullets:["indywidualna ocena","delikatne techniki manualne","współpraca z lekarzem weterynarii"], imageLabel:"MIEJSCE NA ZDJĘCIE — OSTEOPATIA", imageAlt:"Zdjęcie pracy manualnej z koniem" },
-  { title:"Psi fitness", short:"Bezpieczne ćwiczenia wspierające świadomość ciała i sprawność.", description:"Zajęcia ruchowe dla psów, dopasowane do wieku, kondycji i doświadczenia. Mogą wspierać koordynację, równowagę i budowanie pewności w ruchu.", bullets:["ćwiczenia równoważne","koordynacja i propriocepcja","dobór trudności do psa"], imageLabel:"MIEJSCE NA ZDJĘCIE — PSI FITNESS", imageAlt:"Zdjęcie psa podczas ćwiczeń fitness" },
-  { title:"Konsultacje i plan ćwiczeń", short:"Praktyczne wskazówki i plan wspierający codzienną pracę.", description:"Konsultacja pomaga uporządkować cele, omówić obserwacje i dobrać aktywności, które można bezpiecznie wykonywać w domu lub stajni.", bullets:["omówienie potrzeb i celów","plan aktywności","wskazówki dla opiekuna"], imageLabel:"MIEJSCE NA ZDJĘCIE — KONSULTACJA", imageAlt:"Zdjęcie konsultacji z opiekunem zwierzęcia" }
+  {
+    title: "Fizjoterapia",
+    short: "Pomaga przywrócić sprawność i poprawić komfort życia.",
+    description: "Fizjoterapia pomaga przywrócić sprawność i poprawić komfort życia. Jedną z form fizjoterapii jest terapia manualna, dostosowana indywidualnie do pacjenta oraz jego potrzeb:",
+    bullets: ["terapia manualna", "terapia STECCO®"],
+    additionalDescription: "W procesie rehabilitacji stosuje się również kinezyterapię, która jest terapią wykorzystującą ćwiczenie i formę ruchu dobrane odpowiednio do pacjenta, jego możliwości oraz celów fizjoterapii.",
+    cardImage: "/images/fizjoterapia-card.webp",
+    detailImage: "/images/fizjoterapia-detail.webp",
+    imageAlt: "Zdjęcie przedstawiające fizjoterapię zwierzęcia"
+  },
+  {
+    title: "Fizykoterapia",
+    short: "Terapia z wykorzystaniem odpowiednio dobranych metod fizykalnych.",
+    description: "Fizykoterapia to terapia z wykorzystaniem odpowiednio dobranych metod fizykalnych.",
+    bullets: ["laseroterapia", "terapia TECAR — aparat INDIBA", "magnetoterapia", "elektroterapia"],
+    cardImage: "/images/fizykoterapia-card.webp",
+    detailImage: "/images/fizykoterapia-detail.webp",
+    imageAlt: "Zdjęcie zabiegu fizykoterapii"
+  },
+  {
+    title: "Osteopatia",
+    short: "Holistyczne podejście do organizmu pacjenta.",
+    description: "Dzięki osteopatii możemy holistycznie podejść do organizmu pacjenta.",
+    bullets: [],
+    additionalDescription: "Terapia osteopatyczna przeprowadza się zarówno na poziomie układu kostnego czy tkankowego (struktur miękkich, tj. mięśnie, ścięgna czy powięź), jak i wisceralnym.",
+    cardImage: "/images/osteopatia-card.webp",
+    detailImage: "/images/osteopatia-detail.webp",
+    imageAlt: "Zdjęcie terapii osteopatycznej zwierzęcia"
+  },
+  {
+    title: "Psi fitness",
+    short: "Aktywny trening i ruch.",
+    description: "Aktywny trening i ruch.",
+    bullets: [],
+    additionalDescription: "Poprzez odpowiednio dobrane ćwiczenia z wykorzystaniem sprzętu dostosowanego do celu treningu pies aktywnie angażuje układ mięśniowo-szkieletowy oraz poszczególne struktury w zależności od założeń danego treningu.",
+    cardImage: "/images/psi-fitness-card.webp",
+    detailImage: "/images/psi-fitness-detail.webp",
+    imageAlt: "Zdjęcie psa podczas zajęć fitness"
+  }
 ];

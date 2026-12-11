@@ -3,11 +3,11 @@ import { FormEvent, useEffect, useState } from "react";
 import { X, Send } from "lucide-react";
 
 export default function ContactModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
     if (!open) return;
-    setSent(false);
+    setStatus("idle");
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -21,18 +21,27 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
 
   if (!open) return null;
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get("name") || "");
-    const email = String(form.get("email") || "");
-    const message = String(form.get("message") || "");
-    const subject = encodeURIComponent(`Zapytanie ze strony — ${name}`);
-    const body = encodeURIComponent(
-      `Imię: ${name}\nE-mail: ${email}\n\nWiadomość:\n${message}`
-    );
-    setSent(true);
-    window.location.href = `mailto:equine.dog.anna@gmail.com?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    setStatus("sending");
+
+    try {
+      const response = await fetch("https://formspree.io/f/mgayazwv", {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+
+      if (response.ok) {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -45,9 +54,9 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
         <div className="px-5 pb-6 pt-2 md:px-8 md:pb-8">
           <h2 id="contact-modal-title" className="font-serif text-3xl md:text-4xl mb-2">Napisz do mnie</h2>
 
-          {sent ? (
+          {status === "sent" ? (
             <div className="rounded-2xl border border-[#e5ddec] bg-[#f7f3f9] p-5 text-sm leading-6">
-              Formularz został przygotowany do wysłania. Jeśli aplikacja pocztowa się nie otworzyła, napisz bezpośrednio na <strong>equine.dog.anna@gmail.com</strong>.
+              Formularz został wysłany. Odpowiem tak szybko, jak to możliwe.
             </div>
           ) : (
             <form onSubmit={submit} className="grid gap-4">
@@ -62,7 +71,14 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
               <label className="grid gap-2 text-sm font-bold">Wiadomość
                 <textarea name="message" required rows={5} className="w-full resize-y rounded-xl border border-[#e5ddec] px-4 py-3 font-normal outline-none focus:border-[#9f82bc]" />
               </label>
-              <button type="submit" className="btn mt-1 justify-self-start"><Send size={17}/> Wyślij wiadomość</button>
+              <button type="submit" className="btn mt-1 justify-self-start" disabled={status === "sending"}>
+                {status === "sending" ? "Wysyłanie..." : <><Send size={17}/> Wyślij wiadomość</>}
+              </button>
+              {status === "error" && (
+                <div className="text-red-600 text-sm mt-2">
+                  Coś poszło nie tak. Spróbuj ponownie później.
+                </div>
+              )}
             </form>
           )}
         </div>

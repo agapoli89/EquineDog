@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     siteName: "Equinedog",
     title: "Fizjoterapia zwierząt Jelenia Góra | Equinedog",
     description: "Mobilna fizjoterapia i osteopatia psów, kotów oraz koni. Indywidualne podejście i rehabilitacja na terenie Jeleniej Góry i okolic.",
-    images: [{ url: "/images/hero-terapia.jpg", width: 4925, height: 3581, alt: "Equinedog — mobilna fizjoterapia zwierząt" }]
+    images: [{ url: "https://equinedog.pl/images/social-preview.webp", width: 1200, height: 630, alt: "Equinedog — mobilna fizjoterapia zwierząt" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "Fizjoterapia zwierząt Jelenia Góra | Equinedog",
     description: "Mobilna fizjoterapia i osteopatia psów, kotów oraz koni.",
-    images: ["/images/hero-terapia.jpg"]
+    images: ["https://equinedog.pl/images/social-preview.webp"]
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } }
 };
